@@ -83,5 +83,8 @@ func Mount(udid, dir string) error {
 	if e != nil {
 		return e
 	}
+	if e := trustAppleRoot(); e != nil {
+		return e
+	}
 	return imagemounter.MountImage(device, dir)
 }

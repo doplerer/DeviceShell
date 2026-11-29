@@ -20,6 +20,8 @@
 adbkey
 adbkey.pub
 *.pem
+# Public Apple Root CA certificate (no key), embedded to verify Apple's signing service
+!/internal/ios/coredevice/apple-root-ca.pem
 *.p12
 *.pfx
 *.key

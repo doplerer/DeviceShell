@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **iPhones can mount the developer disk image again on PCs that do not trust Apple Root CA.** Apple's signing service chains to that root, which some Windows installations lack, so the mount failed with `x509: certificate signed by unknown authority` (typically after an iOS update restarted the phone); DeviceShell now carries the public Apple Root CA and trusts it alongside the system roots.
+
 ## [1.0.0] - 2026-11-17
 
 First public release. DeviceShell is a portable Windows application for managing Android devices and iPhones over USB and Wi-Fi from a CLI or an interactive terminal interface. It runs batch actions and routines across many devices at once, shows their screens in a grid of native windows, mirrors input from one device to others, and controls iPhones and iPads without an Apple Developer account or signed apps.
