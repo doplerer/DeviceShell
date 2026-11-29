@@ -110,6 +110,10 @@ The iOS Developer Disk Image is Apple software. DeviceShell does not redistribut
 it downloads the image at run time, on the user's machine, the first time an iPhone
 needs it.
 
+`internal/ios/coredevice/apple-root-ca.pem` is Apple's public "Apple Root CA" certificate,
+published at https://www.apple.com/appleca/. It is included only to verify the TLS
+connection to Apple's signing service.
+
 ## Trademarks
 
 iPhone, iPad, iOS, QuickTime and Xcode are trademarks of Apple Inc. Android is a

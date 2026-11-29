@@ -100,7 +100,7 @@ Neither the Apple Devices app nor iTunes is needed for activation: Apple's usbmu
 
 There is no preparation command. With the interface open, DeviceShell prepares each iPhone or iPad as soon as it is activated (see [USB activation](#usb-activation)). The interface history shows the progress:
 - if QuickTime is selected for the cable, it installs the USB video driver (WinUSB on the QuickTime interface) once per PC. This asks for administrator permission. If you decline, the window has no picture; it asks again the next time an iPhone is connected;
-- it mounts the developer disk image. Apple signs it for your device through its public signing service, without an account, so this needs Internet access and the phone unlocked;
+- it mounts the developer disk image. Apple signs it for your device through its public signing service, without an account, so this needs Internet access and the phone unlocked. That service (`gs.apple.com`) uses a certificate from "Apple Root CA", which some Windows installations do not have; DeviceShell carries that public root and trusts it in addition to the system roots, so the mount no longer fails with `x509: certificate signed by unknown authority`;
 - it connects and reports what the device supports (`Ready (iOS …)`).
 
 Each device is prepared once per connection. If it is locked, busy with a window, or preparation fails, it is retried automatically every 30 s. Disconnecting and reconnecting it prepares it again.
